@@ -142,7 +142,9 @@ a { color: inherit; }
 .display--sm  { font-size: clamp(22px, 3vw, 36px); letter-spacing: -0.025em; line-height: 1.1; }
 
 .display--on-crimson { color: var(--milk); }
-.display--on-crimson em { color: var(--crimson-pale); }
+/* Text on the red block is white, never pink or dimmed: #FFF on #EA172B is
+   4.51:1, and nothing lighter than that passes AA (checked 12/06/2026). */
+.display--on-crimson em { color: #fff; }
 
 .eyebrow {
   font-family: var(--sans);
@@ -153,7 +155,7 @@ a { color: inherit; }
   text-transform: uppercase;
   margin-bottom: 18px;
 }
-.eyebrow--on-crimson { color: var(--crimson-pale); }
+.eyebrow--on-crimson { color: #fff; }
 
 .lede {
   font-size: clamp(16px, 1.5vw, 21px);
@@ -174,7 +176,7 @@ a { color: inherit; }
   max-width: 680px;
   margin: 0 auto;
 }
-.prose--on-crimson { color: rgba(251,249,244,0.88); }
+.prose--on-crimson { color: #fff; }
 .prose--tight { margin: 12px 0 0; }
 
 .muted { color: var(--ink-2); font-size: 15px; }
@@ -844,8 +846,9 @@ a { color: inherit; }
   gap: 16px;
 }
 .offer__card {
-  background: rgba(251,249,244,0.08);
-  border: 1px solid rgba(251,249,244,0.15);
+  /* No fill: a light tint behind the text drops white below 4.5:1. */
+  background: transparent;
+  border: 1px solid rgba(251,249,244,0.4);
   border-radius: 24px;
   padding: 28px 30px;
 }
@@ -869,7 +872,7 @@ a { color: inherit; }
 .offer__desc {
   font-size: 15px;
   line-height: 1.55;
-  color: rgba(251,249,244,0.8);
+  color: #fff;
   margin: 0;
 }
 .offer__link {
@@ -882,13 +885,13 @@ a { color: inherit; }
 .offer__link::after { content: " \2192"; font-size: 0.75em; }
 .offer__all { margin: 28px 0 0; }
 .offer__all a {
-  color: var(--crimson-pale);
+  color: #fff;
   font-family: var(--sans);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }
-.offer__all a:hover { color: var(--milk); }
+.offer__all a:hover { text-decoration: underline; }
 
 .who {
   margin-top: 80px;
