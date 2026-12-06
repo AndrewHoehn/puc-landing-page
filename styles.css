@@ -19,19 +19,22 @@ html.is-preopen .open-only { display: none !important; }
   --milk: #FBF9F4;
   --milk-deep: #F3EFE5;
   --milk-deeper: #EBE5D4;
-  /* Two shades of one brand red, with strict roles:
-     --crimson (#EA172B): GRAPHICS ONLY. Logo, button fills, dots/bullets,
-       large italic display accents, big color fields. At ~4.2:1 on milk it
-       fails WCAG AA for small text, so it never colors small text.
-     --crimson-deep (#A3101C): the only red for SMALL TEXT (eyebrows,
-       labels, inline links, hover text) at ~7.5:1, and for large fills +
-       button hover states. Never introduce a third red. */
+  /* ONE brand red, everywhere a red appears: logo, button and badge fills,
+     dots and bullets, large italic display accents, small text, eyebrows,
+     labels, inline links and hover text. Andrew's call, December 5, 2026.
+     Do not reintroduce a second red.
+
+     This replaces the two darker reds the October 21, 2026 accessibility
+     audit had added (a #A3101C maroon for small text and hover fills, and a
+     #D41326 button fill). The tradeoff that buys: #EA172B measures 4.29:1
+     on milk, under the 4.5:1 WCAG AA minimum for small text, where the
+     maroon measured about 7.5:1. Small red text on this site is now AA-fail
+     for contrast. Large text (18.66px bold / 24px) still passes at 3:1.
+
+     Filled buttons no longer darken on hover, because there is no second
+     red to darken to. They keep their lift and shadow, which is what
+     carried most of the feedback already. */
   --crimson: #EA172B;
-  --crimson-deep: #A3101C;
-  /* Fill for buttons and badges that carry milk text. #EA172B is only
-     4.28:1 behind milk text (WCAG AA needs 4.5:1); this is 5.1:1 and reads
-     as the same red. Accessibility audit 2026-10-21. */
-  --crimson-button: #D41326;
   --crimson-soft: #FCE2E5;
   --crimson-pale: #F5B3BA;
   --ink: #1F1D1A;
@@ -99,11 +102,11 @@ a { color: inherit; }
 .provider-card__bio a,
 .provider-mini__bio a,
 .founding__body a {
-  color: var(--crimson-deep);
+  color: var(--crimson);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(163, 16, 28, 0.45);
+  text-decoration-color: rgba(234, 23, 43, 0.45);
 }
 .lp-prose a:hover,
 .lp-faq a:hover,
@@ -116,7 +119,7 @@ a { color: inherit; }
 .provider-card__bio a:hover,
 .provider-mini__bio a:hover,
 .founding__body a:hover {
-  text-decoration-color: var(--crimson-deep);
+  text-decoration-color: var(--crimson);
   text-decoration-thickness: 2px;
 }
 
@@ -145,7 +148,7 @@ a { color: inherit; }
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 600;
-  color: var(--crimson-deep);
+  color: var(--crimson);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 18px;
@@ -160,7 +163,7 @@ a { color: inherit; }
   max-width: 620px;
 }
 .brand-accent {
-  color: var(--crimson-button);
+  color: var(--crimson);
   font-weight: 700;
 }
 
@@ -202,7 +205,7 @@ a { color: inherit; }
 }
 .pill--soft {
   background: var(--crimson-soft);
-  color: var(--crimson-deep);
+  color: var(--crimson);
 }
 .pill__dot {
   width: 6px; height: 6px; border-radius: 50%;
@@ -232,7 +235,7 @@ a { color: inherit; }
   text-decoration: none;
   transition: color 0.15s ease;
 }
-.nav__link:hover { color: var(--crimson-deep); }
+.nav__link:hover { color: var(--crimson); }
 .nav__phone {
   font-family: var(--sans);
   font-size: 15px;
@@ -241,9 +244,9 @@ a { color: inherit; }
   text-decoration: none;
   white-space: nowrap;
 }
-.nav__phone:hover { color: var(--crimson-deep); }
+.nav__phone:hover { color: var(--crimson); }
 .nav__book {
-  background: var(--crimson-button);
+  background: var(--crimson);
   color: var(--milk);
   border-radius: 999px;
   padding: 12px 22px;
@@ -255,9 +258,8 @@ a { color: inherit; }
   transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 .nav__book:hover {
-  background: var(--crimson-deep);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(163, 16, 28, 0.28);
+  box-shadow: 0 4px 14px rgba(234, 23, 43, 0.28);
 }
 
 /* Services dropdown */
@@ -305,17 +307,17 @@ a { color: inherit; }
   border-radius: 10px;
   transition: background 0.12s ease, color 0.12s ease;
 }
-.nav__dropdown a:hover { background: var(--milk-deep); color: var(--crimson-deep); }
+.nav__dropdown a:hover { background: var(--milk-deep); color: var(--crimson); }
 .nav__dropdown-all {
   margin-top: 4px;
   border-top: 1px solid var(--rule);
   border-radius: 0 0 10px 10px !important;
-  color: var(--crimson-deep) !important;
+  color: var(--crimson) !important;
   font-weight: 600 !important;
 }
 
 /* Current-section indicator */
-.nav__link[aria-current='page'] { color: var(--crimson-deep); }
+.nav__link[aria-current='page'] { color: var(--crimson); }
 
 /* Mobile menu (checkbox toggle, no JS) */
 .nav__toggle { display: none; }
@@ -384,7 +386,7 @@ a { color: inherit; }
     text-decoration: none;
     padding: 8px 0;
   }
-  .nav__mobile-group a:active { color: var(--crimson-deep); }
+  .nav__mobile-group a:active { color: var(--crimson); }
   .nav__mobile-actions {
     display: flex;
     flex-direction: column;
@@ -421,18 +423,17 @@ a { color: inherit; }
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
-.cta--book { background: var(--crimson-button); color: var(--milk); }
+.cta--book { background: var(--crimson); color: var(--milk); }
 .cta--book:hover {
-  background: var(--crimson-deep);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(163, 16, 28, 0.28);
+  box-shadow: 0 4px 14px rgba(234, 23, 43, 0.28);
 }
 .cta--call {
   background: var(--milk-deep);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
 }
-.cta--call:hover { color: var(--crimson-deep); }
+.cta--call:hover { color: var(--crimson); }
 @media (max-width: 720px) {
   .cta-row { flex-direction: column; align-items: stretch; }
   .cta { text-align: center; }
@@ -488,7 +489,7 @@ a { color: inherit; }
 .provider-card__role {
   font-size: 13px;
   font-weight: 600;
-  color: var(--crimson-deep);
+  color: var(--crimson);
   text-transform: uppercase;
   letter-spacing: 0.07em;
 }
@@ -639,7 +640,7 @@ a { color: inherit; }
   margin-bottom: 36px;
 }
 .eyebrow-pill__badge {
-  background: var(--crimson-button);
+  background: var(--crimson);
   color: var(--milk);
   border-radius: 999px;
   padding: 3px 10px;
@@ -678,7 +679,7 @@ a { color: inherit; }
 }
 .signup__input::placeholder { color: var(--muted); }
 .signup__btn {
-  background: var(--crimson-button);
+  background: var(--crimson);
   color: var(--milk);
   border: 0;
   border-radius: 999px;
@@ -691,9 +692,8 @@ a { color: inherit; }
   transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 .signup__btn:hover {
-  background: var(--crimson-deep);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(163, 16, 28, 0.28);
+  box-shadow: 0 4px 14px rgba(234, 23, 43, 0.28);
 }
 
 .signup__note {
@@ -799,7 +799,7 @@ a { color: inherit; }
 .scenario__label {
   font-size: 12px;
   font-weight: 600;
-  color: var(--crimson-deep);
+  color: var(--crimson);
   text-transform: uppercase;
   letter-spacing: 0.067em;
   margin-bottom: 6px;
@@ -823,7 +823,7 @@ a { color: inherit; }
 /* ---------- CRIMSON BLOCK (offer + who) ---------- */
 
 .crimson-block {
-  background: var(--crimson-deep);
+  background: var(--crimson);
   color: var(--milk);
   border-radius: 48px 48px 0 0;
   margin: 0 24px;
@@ -1070,7 +1070,7 @@ a { color: inherit; }
 .leaflet-control-zoom a:last-child { border-bottom: 0 !important; }
 .leaflet-control-zoom a:hover {
   background: var(--milk-deep) !important;
-  color: var(--crimson-deep) !important;
+  color: var(--crimson) !important;
 }
 .leaflet-control-zoom a.leaflet-disabled {
   background: var(--milk-deep) !important;
@@ -1129,7 +1129,7 @@ a { color: inherit; }
   text-decoration-color: var(--crimson-pale);
   transition: color 0.15s ease;
 }
-.detail__link:hover { color: var(--crimson-deep); text-decoration-color: var(--crimson-deep); }
+.detail__link:hover { color: var(--crimson); text-decoration-color: var(--crimson); }
 .detail__fax { color: var(--muted); font-family: var(--sans); font-size: 13px; margin-top: 6px; }
 
 @media (max-width: 720px) {
@@ -1168,7 +1168,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--crimson-button);
+  background: var(--crimson);
   color: var(--milk);
   border-radius: 999px;
   padding: 18px 28px;
@@ -1180,9 +1180,8 @@ a { color: inherit; }
   transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 .careers__link:hover {
-  background: var(--crimson-deep);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(163, 16, 28, 0.28);
+  box-shadow: 0 4px 14px rgba(234, 23, 43, 0.28);
 }
 
 @media (max-width: 720px) {
@@ -1260,7 +1259,7 @@ a { color: inherit; }
   transition: background 0.15s ease, color 0.15s ease;
 }
 .thanks__home:hover {
-  background: var(--crimson-button);
+  background: var(--crimson);
   color: var(--milk);
 }
 
@@ -1333,7 +1332,7 @@ a { color: inherit; }
   text-decoration: none;
   line-height: 1.5;
 }
-.footer__col a:hover { color: var(--crimson-deep); }
+.footer__col a:hover { color: var(--crimson); }
 .footer__hours { margin-top: 10px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
 .footer__prh {
   display: flex;
@@ -1403,7 +1402,7 @@ a { color: inherit; }
   margin-bottom: 22px;
 }
 .lp-crumb a { color: var(--muted); text-decoration: none; }
-.lp-crumb a:hover { color: var(--crimson-deep); }
+.lp-crumb a:hover { color: var(--crimson); }
 .lp-proof {
   list-style: none;
   padding: 0;
@@ -1445,18 +1444,17 @@ a { color: inherit; }
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
-.lp-cta--book { background: var(--crimson-button); color: var(--milk); }
+.lp-cta--book { background: var(--crimson); color: var(--milk); }
 .lp-cta--book:hover {
-  background: var(--crimson-deep);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(163, 16, 28, 0.28);
+  box-shadow: 0 4px 14px rgba(234, 23, 43, 0.28);
 }
 .lp-cta--call {
   background: var(--milk-deep);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06);
 }
-.lp-cta--call:hover { color: var(--crimson-deep); }
+.lp-cta--call:hover { color: var(--crimson); }
 .lp-price {
   margin-top: 18px;
   font-size: 14px;
@@ -1539,7 +1537,7 @@ a { color: inherit; }
 
 /* Opening-date banner (MODE = 'announced') */
 .open-banner {
-  background: var(--crimson-deep);
+  background: var(--crimson);
   color: var(--milk);
   font-family: var(--sans);
   font-size: 15px;
@@ -1562,6 +1560,6 @@ a { color: inherit; }
   padding: 5px 10px;
   border-radius: 999px;
   background: var(--milk);
-  color: var(--crimson-deep);
+  color: var(--crimson);
   margin-bottom: 10px;
 }
