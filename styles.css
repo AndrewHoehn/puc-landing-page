@@ -1,5 +1,19 @@
-/* Pullman Urgent Care: Coming Soon
+/* Pullman Urgent Care
    "Neighbor v2" production styles. */
+
+/* --- The opening-day switch -------------------------------------------
+   Every page ships in open-for-business state. Until 8:30 am on December 7,
+   2026 the script in src/components/OpeningSwitch.astro puts .is-preopen on
+   <html>, and these two rules swap the few lines that have to read
+   differently before we open. Marking an element .pre-only or .open-only is
+   all it takes; nothing is hidden by a rule of its own, so each element keeps
+   whatever layout the rest of this stylesheet gives it.
+
+   With no class on <html>, which is also what a visitor with JavaScript off
+   and any crawler that skips it will see, the open version shows. That is the
+   version that is true from opening day onward.                          */
+html:not(.is-preopen) .pre-only { display: none !important; }
+html.is-preopen .open-only { display: none !important; }
 
 :root {
   --milk: #FBF9F4;
