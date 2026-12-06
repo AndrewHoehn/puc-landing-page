@@ -1566,3 +1566,65 @@ a { color: inherit; }
   color: var(--crimson);
   margin-bottom: 10px;
 }
+
+/* ---------------------------------------------------------------
+   Cash price rows. Shared by the Insurance & Pricing page and the
+   per-service pages, so a price list looks the same wherever it
+   appears. Moved here from pricing.astro on 12/06/2026.
+   --------------------------------------------------------------- */
+.price-intro {
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 0 0 24px;
+}
+.price-intro + .price-intro { margin-top: -10px; }
+.price-intro a {
+  color: var(--crimson-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.price-note {
+  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.price-note a {
+  color: var(--crimson-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.price-list { margin: 0; padding: 0; }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.price-row dt {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.price-row dd {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+/* Cash price block on a service page. Matches the 760px measure the
+   pricing page uses. */
+.lp-prices {
+  padding: 0 var(--pad-x) clamp(40px, 5vw, 64px);
+}
+.lp-prices__inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.lp-prices .display--sm { margin: 0 0 14px; }
