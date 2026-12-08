@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PUC Label</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Label stock: DYMO 30252 / 30320, 3-1/2" x 1-1/8" */
+  @page { size: 3.5in 1.125in; margin: 0; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1a1a1a;
+    background: #f3f1ee;
+  }
+  .screen {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 28px 20px 40px;
+  }
+  h1 { font-size: 22px; margin: 0 0 20px; color: #8a1f2b; }
+  h2 { font-size: 13px; margin: 28px 0 8px; text-transform: uppercase; letter-spacing: .06em; color: #555; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .wide { grid-column: 1 / -1; }
+  label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+  input {
+    width: 100%;
+    font: inherit;
+    font-size: 17px;
+    padding: 9px 10px;
+    border: 1px solid #b9b4ad;
+    border-radius: 6px;
+    background: #fff;
+  }
+  input:focus { outline: 2px solid #8a1f2b; outline-offset: 1px; }
+  .row { display: flex; gap: 8px; }
+  .row input { flex: 1; }
+  button {
+    font: inherit;
+    font-size: 16px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: 1px solid #b9b4ad;
+    background: #fff;
+    cursor: pointer;
+  }
+  button.primary { background: #8a1f2b; border-color: #8a1f2b; color: #fff; font-weight: bold; }
+  .actions { display: flex; gap: 10px; margin-top: 22px; }
+  .preview-wrap { background: #dcd8d2; padding: 18px; border-radius: 8px; overflow-x: auto; }
+
+  /* The label itself: same markup on screen and on paper */
+  .label {
+    width: 3.5in;
+    height: 1.125in;
+    padding: 0.07in 0.14in;
+    background: #fff;
+    color: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 0.06in;
+    line-height: 1.2;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .label .name { font-size: 13pt; font-weight: bold; white-space: nowrap; overflow: hidden; }
+  .label .line { font-size: 9.5pt; white-space: nowrap; overflow: hidden; }
+  .label .note { font-size: 8.5pt; white-space: nowrap; overflow: hidden; }
+  .label b { font-weight: bold; }
+  .label .txt { flex: 1; min-width: 0; }
+  .label .logo { width: 0.6in; flex: none; text-align: center; font-size: 5pt; font-weight: bold; line-height: 1.15; letter-spacing: .02em; }
+  .label .logo svg { display: block; width: 0.46in; height: 0.46in; margin: 0 auto 0.03in; }
+
+  #print-area { display: none; }
+
+  @media print {
+    body { background: #fff; }
+    .screen { display: none; }
+    #print-area { display: block; }
+    #print-area .label { break-after: page; page-break-after: always; }
+    #print-area .label:last-child { break-after: auto; page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <h1>Pullman Urgent Care label</h1>
+
+  <form id="form" autocomplete="off">
+    <div class="grid">
+      <div class="wide">
+        <label for="name">Patient name (Last, First)</label>
+        <input id="name" autocomplete="off" autofocus>
+      </div>
+      <div>
+        <label for="dob">Date of birth</label>
+        <input id="dob" autocomplete="off" placeholder="MM/DD/YYYY">
+      </div>
+      <div>
+        <label for="mrn">Account / MRN (optional)</label>
+        <input id="mrn" autocomplete="off">
+      </div>
+      <div>
+        <label for="when">Collected</label>
+        <div class="row">
+          <input id="when" autocomplete="off">
+          <button type="button" id="now">Now</button>
+        </div>
+      </div>
+      <div>
+        <label for="init">Collector initials</label>
+        <input id="init" autocomplete="off" maxlength="5">
+      </div>
+      <div>
+        <label for="note">Specimen / note (optional)</label>
+        <input id="note" autocomplete="off" maxlength="40">
+      </div>
+      <div>
+        <label for="copies">Copies</label>
+        <input id="copies" type="number" min="1" max="10" value="1">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="primary">Print label</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+  </form>
+
+  <h2>Preview (actual size)</h2>
+  <div class="preview-wrap"><div class="label" id="preview"></div></div>
+</div>
+
+<div id="print-area"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fields = ['name', 'dob', 'mrn', 'when', 'init', 'note'];
+  var whenEdited = false;
+  var nameSize = 13;
+  var LOGO = '<div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 63.43 63.43" fill="#000"><path d="M38.93,27.79c0-.29-.28-.52-.56-.45-3.19.75-5.57,3.61-5.57,7.02v1.73c0,.29.28.52.56.45,3.18-.75,5.56-3.61,5.56-7.02v-1.73Z"/><path d="M29.88,14.55c0,1.6.52,3.13,1.47,4.37.18.24.55.24.74,0,.95-1.24,1.47-2.77,1.47-4.37s-.52-3.13-1.47-4.37c-.18-.24-.55-.24-.74,0-.95,1.24-1.47,2.77-1.47,4.37"/><path d="M38.93,18.2c0-.29-.28-.52-.56-.45-3.19.75-5.57,3.61-5.57,7.02v1.73c0,.29.28.52.56.45,3.18-.75,5.56-3.61,5.56-7.02v-1.73Z"/><path d="M32.8,43.96v1.73c0,.3.28.52.56.45,3.19-.75,5.57-3.61,5.57-7.02v-1.73c0-.29-.28-.52-.56-.45-3.18.75-5.56,3.61-5.56,7.02"/><path d="M24.5,29.53c0,3.41,2.38,6.27,5.56,7.02.29.07.56-.15.56-.45v-1.73c0-3.41-2.38-6.27-5.56-7.02-.29-.07-.56.15-.56.45v1.73Z"/><path d="M25.06,17.75c-.29-.07-.56.15-.56.45v1.73c0,3.41,2.38,6.28,5.56,7.02.29.07.56-.15.56-.45v-1.73c0-3.41-2.38-6.27-5.56-7.02"/><path d="M57.9,17.68h-10.29c-1.02,0-1.85-.83-1.85-1.85V5.54c0-3.06-2.48-5.54-5.54-5.54h-17.01c-3.06,0-5.54,2.48-5.54,5.54v10.29c0,1.02-.83,1.85-1.85,1.85H5.54c-3.06,0-5.54,2.48-5.54,5.54v17.01c0,3.06,2.48,5.54,5.54,5.54h10.29c1.02,0,1.85.83,1.85,1.85v10.29c0,3.06,2.48,5.54,5.54,5.54h7.42v-14.99c-4.66-.54-8.3-4.51-8.3-9.32v-22.65c0-.6.49-1.09,1.09-1.09,1.49,0,2.89.35,4.14.96-.11-.59-.17-1.19-.17-1.8,0-2.91,1.29-5.65,3.54-7.5.46-.38,1.12-.38,1.58,0,2.25,1.85,3.54,4.59,3.54,7.5,0,.61-.06,1.21-.17,1.8,1.25-.62,2.65-.96,4.14-.96.6,0,1.09.49,1.09,1.09v22.65c0,4.81-3.63,8.78-8.3,9.32v14.99h7.42c3.06,0,5.54-2.48,5.54-5.54v-10.29c0-1.02.83-1.85,1.85-1.85h10.29c3.06,0,5.54-2.48,5.54-5.54v-17.01c0-3.06-2.48-5.54-5.54-5.54"/><path d="M24.5,39.12c0,3.41,2.38,6.27,5.56,7.02.29.07.56-.15.56-.45v-1.73c0-3.41-2.38-6.28-5.56-7.02-.29-.07-.56.15-.56.45v1.73Z"/></svg>PULLMAN<br>URGENT CARE</div>';
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function nowText() {
+    var d = new Date();
+    var h = d.getHours(), ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12; if (h === 0) h = 12;
+    return pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + d.getFullYear() +
+           ' ' + h + ':' + pad(d.getMinutes()) + ' ' + ap;
+  }
+  function setNow() { $('when').value = nowText(); whenEdited = false; render(); }
+
+  function esc(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function labelHtml() {
+    var v = {};
+    fields.forEach(function (f) { v[f] = esc($(f).value.trim()); });
+    var line2 = '<b>DOB:</b> ' + v.dob;
+    if (v.mrn) line2 += ' &nbsp; <b>MRN:</b> ' + v.mrn;
+    var line3 = '<b>Collected:</b> ' + v.when;
+    if (v.init) line3 += ' &nbsp; <b>By:</b> ' + v.init.toUpperCase();
+    var html = '<div class="txt"><div class="name" style="font-size:' + nameSize + 'pt">' + (v.name || '&nbsp;') + '</div>' +
+               '<div class="line">' + line2 + '</div>' +
+               '<div class="line">' + line3 + '</div>';
+    if (v.note) html += '<div class="note">' + v.note + '</div>';
+    return html + '</div>' + LOGO;
+  }
+
+  // Long names shrink to fit the label instead of being cut off
+  function render() {
+    nameSize = 13;
+    $('preview').innerHTML = labelHtml();
+    var el = $('preview').querySelector('.name');
+    while (el.scrollWidth > el.clientWidth && nameSize > 7) {
+      nameSize -= 0.5;
+      el.style.fontSize = nameSize + 'pt';
+    }
+  }
+
+  function clearAll() {
+    ['name', 'dob', 'mrn', 'note'].forEach(function (f) { $(f).value = ''; });
+    $('copies').value = 1;
+    setNow();
+    $('name').focus();
+  }
+
+  // DOB: slashes go in as digits are typed; pasted or hand-typed dates are tidied on leaving the box
+  function fmtDigits(d) {
+    d = d.slice(0, 8);
+    if (d.length > 4) return d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4);
+    if (d.length > 2) return d.slice(0, 2) + '/' + d.slice(2);
+    return d;
+  }
+  function fullYear(y) {
+    if (y.length !== 2) return y;
+    var cur = new Date().getFullYear() % 100;
+    return (parseInt(y, 10) > cur ? '19' : '20') + y;
+  }
+  function tidyDob(raw) {
+    var t = raw.trim();
+    var parts = t.split(/[^0-9]+/).filter(Boolean);
+    if (parts.length === 3) {
+      if (parts[0].length === 4) parts = [parts[1], parts[2], parts[0]];   // YYYY-MM-DD
+      return pad(parseInt(parts[0], 10)) + '/' + pad(parseInt(parts[1], 10)) + '/' + fullYear(parts[2]);
+    }
+    if (parts.length === 1 && parts[0].length === 8) return fmtDigits(parts[0]);
+    if (parts.length === 1 && parts[0].length === 6)
+      return parts[0].slice(0, 2) + '/' + parts[0].slice(2, 4) + '/' + fullYear(parts[0].slice(4));
+    return t;
+  }
+  $('dob').addEventListener('input', function (e) {
+    var el = $('dob'), val = el.value, d = val.replace(/\//g, '');
+    if (!/^[0-9]*$/.test(d)) return;                       // letters or other separators: leave alone
+    if (val !== d && val !== fmtDigits(d) && val !== fmtDigits(d) + '/') return;   // slashes typed by hand
+    var deleting = e.inputType && e.inputType.indexOf('delete') === 0;
+    var out = fmtDigits(d);
+    if (!deleting && (d.length === 2 || d.length === 4)) out += '/';
+    if (deleting && val === d) return;
+    el.value = out;
+  });
+  $('dob').addEventListener('blur', function () { $('dob').value = tidyDob($('dob').value); render(); });
+
+  fields.forEach(function (f) { $(f).addEventListener('input', render); });
+  $('when').addEventListener('input', function () { whenEdited = true; });
+  $('now').addEventListener('click', setNow);
+  $('clear').addEventListener('click', clearAll);
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!$('name').value.trim() || !$('dob').value.trim()) {
+      alert('Enter the patient name and date of birth.');
+      return;
+    }
+    $('dob').value = tidyDob($('dob').value);
+    if (!whenEdited) $('when').value = nowText();
+    render();
+    var n = Math.max(1, Math.min(10, parseInt($('copies').value, 10) || 1));
+    var out = '';
+    for (var i = 0; i < n; i++) out += '<div class="label">' + labelHtml() + '</div>';
+    $('print-area').innerHTML = out;
+    window.print();
+  });
+
+  setNow();
+
+  // Sample data for checking the layout: open the file with #demo on the end
+  if (location.hash.indexOf('#demo') === 0) {
+    $('name').value = location.hash === '#demo-long' ? 'Vandersloot-Hernandez, Christopher James' : 'Sample, Patient Q';
+    $('dob').value = '01/02/1980';
+    $('mrn').value = '10042';
+    $('init').value = 'ab';
+    $('note').value = 'Urine';
+    render();
+    $('print-area').innerHTML = '<div class="label">' + labelHtml() + '</div>';
+  }
+})();
+</script>
+</body>
+</html>
