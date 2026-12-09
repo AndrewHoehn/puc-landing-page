@@ -25,6 +25,28 @@ Services
     // move the whole window instead.
     if (window.top !== window.self) {
       try { window.top.location.replace(window.location.href); } catch (e) {}
+    } else {
+      // Booking conversion for Google Ads. If this visitor came from a Google
+      // ad, the site saved its click ID in our own cookie (Head.astro). Send
+      // only that ID to our own receiver (conversion-feed/), which records it
+      // with the time. No Google script runs here, and nothing about the visit
+      // is sent. Nothing reaches Google unless the receiver's feed is on.
+      try {
+        if (!sessionStorage.getItem('puc_booked_sent')) {
+          var body = {};
+          ['gclid', 'wbraid', 'gbraid'].forEach(function (k) {
+            var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]+)'));
+            if (m) body[k] = decodeURIComponent(m[1]);
+          });
+          if (body.gclid || body.wbraid || body.gbraid) {
+            fetch('https://api.pullmanurgentcare.com/booked', {
+              method: 'POST', body: JSON.stringify(body), keepalive: true,
+              headers: { 'Content-Type': 'text/plain' }, credentials: 'omit',
+            }).catch(function () {});
+            sessionStorage.setItem('puc_booked_sent', '1');
+          }
+        }
+      } catch (e) {}
     }
   </script> <section class="thanks booked" data-astro-cid-4jtha7e5> <div class="thanks__inner" data-astro-cid-4jtha7e5> <img class="thanks__mark" src="/assets/logo-mark.png" alt="" data-astro-cid-4jtha7e5> <div class="eyebrow" data-astro-cid-4jtha7e5>You&rsquo;re booked</div> <h1 class="display display--lg" data-astro-cid-4jtha7e5>
 You&rsquo;re on our schedule. <em data-astro-cid-4jtha7e5>Now skip the clipboard.</em> </h1> <p class="lede" data-astro-cid-4jtha7e5>
