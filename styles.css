@@ -965,6 +965,48 @@ a { color: inherit; }
 }
 .location__heading .muted { margin-top: 12px; font-size: 16px; }
 
+/* Drive times to the clinic (homepage location section) */
+.nearby {
+  max-width: 1100px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+.nearby__title {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.nearby__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.nearby__list li {
+  background: var(--milk-deep);
+  border-radius: 20px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nearby__time {
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--crimson);
+}
+.nearby__place { font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.nearby__note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+@media (max-width: 860px) {
+  .nearby__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nearby__list li:first-child { grid-column: 1 / -1; }
+}
+
 .location__card {
   max-width: 1100px;
   margin: 0 auto;
