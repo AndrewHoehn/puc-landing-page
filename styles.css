@@ -1708,7 +1708,7 @@ a { color: inherit; }
 /* 739 is the route's length in the drawing. Hidden until the map scrolls
    into view (script on /moscow/), then drawn in step with the car. */
 .is-armed .drive__road { stroke-dasharray: 739; stroke-dashoffset: 739; }
-.is-go .drive__road { animation: drive-draw 4.5s linear 0.4s forwards; }
+.is-go .drive__road { animation: drive-draw 2.8s linear 0.2s forwards; }
 @keyframes drive-draw { to { stroke-dashoffset: 0; } }
 .drive__hwy { font: italic 500 15px var(--display); fill: var(--ink-2); }
 .drive__start { fill: var(--milk); stroke: var(--ink); stroke-width: 3; }
@@ -1723,8 +1723,8 @@ a { color: inherit; }
 .drive__car { fill: var(--ink); stroke: var(--milk); stroke-width: 3; visibility: hidden; }
 .is-driving .drive__car { visibility: visible; }
 .drive__badge rect { fill: var(--ink); }
-.drive__badge-time { font: 500 26px var(--display); fill: var(--milk); }
-.drive__badge-miles { font: 500 11px var(--sans); fill: var(--crimson-pale); letter-spacing: 0.04em; }
+.drive__badge-time { font: 500 19px var(--display); fill: var(--milk); }
+.drive__badge-miles { font: 500 8.5px var(--sans); fill: var(--crimson-pale); letter-spacing: 0.04em; }
 @media (prefers-reduced-motion: reduce) {
   .drive__road { animation: none !important; stroke-dashoffset: 0 !important; }
   .drive__car { display: none; }
@@ -1753,3 +1753,6 @@ a { color: inherit; }
   .moscow-payers .payer { min-height: 72px; border-radius: 12px; padding: 10px 12px; }
   .moscow-payers .payer__logo { max-height: 38px; }
 }
+
+.moscow-hero__sub { margin-top: 10px; }
+.moscow-hero__sub em { color: var(--crimson); }
