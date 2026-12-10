@@ -1,0 +1,27 @@
+# Pullman Urgent Care
+
+> A walk-in urgent care clinic at 421 NE Stadium Way, Pullman, WA 99163, about 17 minutes from downtown Moscow, Idaho. Locally owned by local doctors. Open every day from 8:30 am to 8 pm, except Thanksgiving, Christmas, and New Year's Day. Walk in or book a time online. Phone (509) 590-2602.
+
+- Most patients are seen the same day, and most visits are done within an hour.
+- X-ray and lab are in the building. Rapid tests for strep, flu, COVID, RSV, mono, UTI, and pregnancy are read during the visit.
+- For common infections like strep throat, ear infections, UTIs, and pink eye, patients can often go home with the medicine itself. Other prescriptions go to the patient's choice of pharmacy in Pullman or Moscow.
+- Insurance: Aetna, Asuris Northwest Health, Blue Cross of Idaho, Cigna, Coordinated Care, First Choice Health Network, Humana, Idaho Medicaid, Medicare, Molina Healthcare of Washington, Premera Blue Cross, TRICARE, TriWest Healthcare Alliance, UnitedHealthcare, Washington Apple Health, Washington L&I, and Wellpoint.
+- Without insurance, a visit is $185, including the exam and one rapid test, with no facility fee.
+
+## Pages
+
+- [Home](https://pullmanurgentcare.com/): hours, location, and booking
+- [Coming from Moscow](https://pullmanurgentcare.com/moscow/): drive time, Idaho insurance, and same-day care
+- [Insurance and pricing](https://pullmanurgentcare.com/pricing/): plans accepted and self-pay prices
+- [Book a visit](https://pullmanurgentcare.com/book/)
+- [All services](https://pullmanurgentcare.com/services/)
+- [Urgent care](https://pullmanurgentcare.com/services/urgent-care/)
+- [Rapid testing](https://pullmanurgentcare.com/services/rapid-testing/)
+- [X-rays and injuries](https://pullmanurgentcare.com/services/xray-injuries/)
+- [STI testing](https://pullmanurgentcare.com/services/sti-testing/)
+- [Physicals](https://pullmanurgentcare.com/services/physicals/)
+- [DOT physicals](https://pullmanurgentcare.com/services/dot-physicals/)
+- [Drug testing](https://pullmanurgentcare.com/services/drug-testing/)
+- [TB testing](https://pullmanurgentcare.com/services/tb-testing/)
+- [For employers](https://pullmanurgentcare.com/employers/)
+- [About](https://pullmanurgentcare.com/about/)
