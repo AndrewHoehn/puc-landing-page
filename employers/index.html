@@ -12,6 +12,27 @@ document.addEventListener('click', function (e) {
     a.closest('[data-booking]') ? 'booking box' : 'page body';
   try { window.umami.track('Book online', { where: where, page: location.pathname }); } catch (_) {}
 }, true);
+
+// If this visitor came from a Google ad, send only the saved click ID to our
+// own conversion feed (api.pullmanurgentcare.com/tap), which reports it to
+// Google Ads as "Book online tap". No Google script runs on the site. Sent as
+// text/plain with keepalive so it needs no preflight and survives navigation.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-book]');
+  if (!a) return;
+  try {
+    var ids = {};
+    document.cookie.split(';').forEach(function (c) {
+      var kv = c.trim().split('=');
+      if (kv[0] === 'gclid' || kv[0] === 'wbraid' || kv[0] === 'gbraid') ids[kv[0]] = decodeURIComponent(kv[1] || '');
+    });
+    if (!ids.gclid && !ids.wbraid && !ids.gbraid) return;
+    fetch('https://api.pullmanurgentcare.com/tap', {
+      method: 'POST', mode: 'cors', keepalive: true, credentials: 'omit',
+      body: JSON.stringify(ids)
+    }).catch(function () {});
+  } catch (_) {}
+}, true);
 </script><!-- First-party click-ID capture: if this visit arrived from a Google ad,
      store the click ID for 90 days so /book/ can attribute the handoff.
      No third party is contacted; nothing else is collected. --><script>
